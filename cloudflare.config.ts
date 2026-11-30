@@ -6,7 +6,7 @@ export default defineConfig({
     entrypoint: 'vinext/server/fetch-handler',
     compatibilityDate: '2026-03-17',
     compatibilityFlags: ['nodejs_compat'],
-    observability: { enabled: true },
+    observability: { enabled: false },
     domains: ['iwdd.net', 'www.iwdd.net'],
     assets: { notFoundHandling: 'none' },
     env: {
