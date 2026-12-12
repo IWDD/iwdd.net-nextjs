@@ -1,5 +1,5 @@
 export type DataEvents = {
-  events: DataEvent[]
+  events: readonly DataEvent[]
 }
 
 export type DataEvent = {
