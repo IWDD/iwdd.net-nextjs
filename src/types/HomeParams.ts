@@ -1,15 +1,14 @@
-import type { DataEvent } from '@/types/DataEvents'
-
 export type HomeParams = {
   event: {
     title: string
-    place: DataEvent['place']
+    place: string
     date: string
     price: {
-      general: DataEvent['price']['general']
-      student: DataEvent['price']['student']
+      general: string
+      student: string
     }
-    topics: DataEvent['topics']
-    event_url: DataEvent['event_url']
+    topics: string[]
+    // 次回のイベントが未定のときは申し込み先が無い
+    event_url?: string
   }
 }

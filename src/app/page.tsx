@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import RecentTopics from '@/app/components/RecentTopics'
-import { formatPrice } from '@/lib/formatPrice'
 import { getHomeParams } from '@/lib/getHomeParams'
 import { getNextEvent } from '@/lib/getNextEvent'
 import type { HomeParams } from '@/types/HomeParams'
@@ -42,11 +41,11 @@ const Home = async () => {
               <dl className={'grid grid-cols-2 grid-rows-1 gap-x-2'}>
                 <dt className={'place-self-end'}>社会人</dt>
                 <dd className={'place-self-start'}>
-                  {formatPrice(params.event.price.general)}
+                  {params.event.price.general}
                 </dd>
                 <dt className={'place-self-end'}>学生</dt>
                 <dd className={'place-self-start'}>
-                  {formatPrice(params.event.price.student)}
+                  {params.event.price.student}
                 </dd>
               </dl>
             </dd>
@@ -60,12 +59,16 @@ const Home = async () => {
             </dd>
             <dt className={'mt-4 text-iwdd '}>参加申し込み</dt>
             <dd>
-              <Link
-                href={params.event.event_url}
-                className={'underline hover:no-underline'}
-              >
-                {params.event.event_url}
-              </Link>
+              {params.event.event_url ? (
+                <Link
+                  href={params.event.event_url}
+                  className={'underline hover:no-underline'}
+                >
+                  {params.event.event_url}
+                </Link>
+              ) : (
+                '未定'
+              )}
             </dd>
           </dl>
         </section>
