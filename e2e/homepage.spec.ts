@@ -27,13 +27,18 @@ test.describe('Homepage', () => {
     ).toBeVisible()
   })
 
-  test('次回イベントの申し込み先へのリンクを表示する', async ({ page }) => {
+  test('申し込み欄に申し込み先のリンクか「未定」を表示する', async ({
+    page,
+  }) => {
     await page.goto('/')
 
-    await expect(
-      page.getByRole('link', {
-        name: /^https:\/\/iwdd\.connpass\.com\/event\//,
-      }),
-    ).toHaveAttribute('href', /^https:\/\/iwdd\.connpass\.com\/event\//)
+    // data.json に今後のイベントが無くなっても CI が落ちないよう、未定の表示も受け付ける
+    const application = page.locator('dt:text-is("参加申し込み") + dd')
+    const link = application.getByRole('link', {
+      name: /^https:\/\/iwdd\.connpass\.com\/event\/\d+\/$/,
+    })
+    const undecided = application.getByText('未定', { exact: true })
+
+    await expect(link.or(undecided)).toBeVisible()
   })
 })
