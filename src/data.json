@@ -621,7 +621,22 @@
         "student": 0
       },
       "hash_tags": ["iwdd"],
-      "topics": ["募集中"]
+      "topics": [
+        "AIで燃え尽き",
+        "VoiceStudio",
+        "宇宙データセンター",
+        "2027年どう生き残る？",
+        "Omarchy",
+        "Claude Duet",
+        "ChatGPT Dot",
+        "Meta Muse",
+        "開発環境現状確認",
+        "ghostty + herdr tui + neovim + lazygit",
+        "Rex + neovim + lazygit",
+        "secure enclave + secretive",
+        "Actions Runner Controller ",
+        "mise + fnox"
+      ]
     },
     {
       "vol": 238,
