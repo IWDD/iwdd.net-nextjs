@@ -36,8 +36,9 @@ src/data.json → lib/events.ts
  └─ lib/getTopics.ts ──────────────────────────→ app/components/RecentTopics.tsx
 ```
 
-`data.json` を読むのは `lib/events.ts` だけ。型注釈で受けているので、
-データの形が `DataEvents` と食い違えば `pnpm typecheck` で検出できる。
+`data.json` を読むのは `lib/events.ts` だけ。必須のキーの欠落や型の誤りは
+`pnpm typecheck` で、キーの書き間違い（`cancelled` など任意のキーを含む）、
+日時の書式、開始と終了の前後、vol の重複は `pnpm test`（`test/lib/events.test.ts`）で検出する。
 `getHomeParams` が `DataEvent` を表示用 `HomeParams`（日付と参加費は整形済みの文字列）に変換する中核。
 `formatEventDate` / `formatPrice` は表示整形に使う。
 `getNextEvent` / `getTopics` は判定を
