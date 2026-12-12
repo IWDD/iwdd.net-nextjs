@@ -12,7 +12,7 @@ IWDD公式サイト (iwdd.net) - vinext (Vite + Next.js) + React 19で構築さ�
 ```bash
 pnpm dev             # 開発サーバー起動（vite dev、http://localhost:5173）
 pnpm lint            # ESLint（Prettier を含む）
-pnpm typecheck       # tsc --noEmit
+pnpm typecheck       # Cloudflare の型を生成してから tsc --noEmit
 pnpm test            # Vitest
 pnpm test:e2e        # Playwright（pnpm preview を起動して叩く。UI モードは test:e2e:ui）
 pnpm build           # vite build（Build Output は .cloudflare/output/ 配下）
@@ -83,7 +83,8 @@ src/data.json → lib/events.ts
 - ビルドした Worker は `vinext start`（Node の本番サーバー）では動かない。vinext の Worker 出力が
   `cloudflare:workers` を import するため。ローカルでの確認は `pnpm preview`（`vite preview`）を使う。
 - Cloudflare の型（`Env` とランタイム型）は dev / build のたびに `.cloudflare/types` へ生成される
-  （gitignore 済み）。ビルド前に単体で型チェックするなら先に `pnpm cf-typegen` を実行する。
+  （gitignore 済み）。`pnpm typecheck` は先に同じ型を生成するので、ビルド前でも単体で実行できる。
+  `cf workers types` は `cloudflare.config.ts` と手元の runtime 型から生成し、認証は要らない。
 - `cf` と `@cloudflare/vite-plugin` v2 はベータ。vite-plugin v2 の版は
   `2.0.0-beta.sha-<commit>` 形式で semver の順序が公開順と一致しないので、
   Renovate は beta タグを追う（`renovate.json5`）。
