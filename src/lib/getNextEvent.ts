@@ -1,18 +1,22 @@
-import dayjs from 'dayjs'
-
-import data from '@/data.json'
+import { events as allEvents } from '@/lib/events'
 import type { DataEvent, DataEvents } from '@/types/DataEvents'
 
-export const getNextEvent = async (): Promise<DataEvent | undefined> => {
-  const parsedData = data as DataEvents
-
-  // Sort events by start_at date
-  const sortedEvents = parsedData?.events?.sort((a, b) =>
-    dayjs(a.start_at).isAfter(dayjs(b.start_at)) ? 1 : -1,
+export const getNextEventFromEvents = (
+  events: DataEvents['events'],
+  now: Date,
+): DataEvent | undefined => {
+  // 呼び出し元の配列（import した data.json）を書き換えないよう、コピーを並べ替える
+  const sortedEvents = events.toSorted(
+    (a, b) => new Date(a.start_at).getTime() - new Date(b.start_at).getTime(),
   )
 
-  // Find the next event that is not canceled and is in the future
-  return sortedEvents?.find(
-    (event) => !event.cancelled && dayjs(event.start_at).isAfter(dayjs()),
+  // 中止でなく、まだ終了していないイベント（開催中を含む）のうち最初のもの
+  return sortedEvents.find(
+    (event) =>
+      !event.cancelled && new Date(event.end_at).getTime() > now.getTime(),
   )
+}
+
+export const getNextEvent = (): DataEvent | undefined => {
+  return getNextEventFromEvents(allEvents, new Date())
 }
