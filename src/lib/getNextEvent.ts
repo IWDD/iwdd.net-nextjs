@@ -12,9 +12,9 @@ export const getNextEventFromEvents = (
     dayjs(a.start_at).isAfter(dayjs(b.start_at)) ? 1 : -1,
   )
 
-  // Find the next event that is not canceled and is in the future
+  // 中止でなく、まだ終了していないイベント（開催中を含む）のうち最初のもの
   return sortedEvents.find(
-    (event) => !event.cancelled && dayjs(event.start_at).isAfter(now),
+    (event) => !event.cancelled && dayjs(event.end_at).isAfter(now),
   )
 }
 

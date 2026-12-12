@@ -47,6 +47,16 @@ describe('getNextEventFromEvents', () => {
     expect(getNextEventFromEvents(events, now)?.vol).toBe(3)
   })
 
+  it('開催中のイベントは終了するまで返す', () => {
+    const events = [
+      createEvent(1, '2024-02-10T05:00:00.000Z', '2024-02-10T08:00:00.000Z'),
+      createEvent(2, '2024-03-09T05:00:00.000Z', '2024-03-09T08:00:00.000Z'),
+    ]
+    const duringEvent = new Date('2024-02-10T06:00:00.000Z')
+
+    expect(getNextEventFromEvents(events, duringEvent)?.vol).toBe(1)
+  })
+
   it('すべて終了していれば undefined を返す', () => {
     const events = [
       createEvent(1, '2024-01-13T05:00:00.000Z', '2024-01-13T08:00:00.000Z'),
