@@ -35,13 +35,19 @@
    pnpm lint
    ```
 
-3. Build
+3. 型チェック
+
+   ```shell
+   pnpm typecheck
+   ```
+
+4. Build
 
    ```shell
    pnpm build
    ```
 
-4. Cloudflare Workers のプレビュー（ビルドして <http://localhost:4173> で起動）
+5. Cloudflare Workers のプレビュー（ビルドして <http://localhost:4173> で起動）
 
    ```shell
    pnpm preview

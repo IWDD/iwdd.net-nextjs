@@ -12,9 +12,10 @@ IWDD公式サイト (iwdd.net) - vinext (Vite + Next.js) + React 19で構築さ�
 ```bash
 pnpm dev             # 開発サーバー起動（vite dev、http://localhost:5173）
 pnpm lint            # ESLint（Prettier を含む）
+pnpm typecheck       # tsc --noEmit
 pnpm test            # Vitest
 pnpm test:e2e        # Playwright（pnpm preview を起動して叩く。UI モードは test:e2e:ui）
-pnpm build           # vite build（Build Output は .cloudflare/output/v0）
+pnpm build           # vite build（Build Output は .cloudflare/output/ 配下）
 pnpm preview         # build してから workerd で起動（vite preview、http://localhost:4173）
 pnpm run deploy      # Cloudflare Workers へデプロイ（vinext-cloudflare deploy）
 ```
@@ -30,13 +31,18 @@ pnpm run deploy      # Cloudflare Workers へデプロイ（vinext-cloudflare de
 イベントデータは `src/data.json` に格納。イベント更新時はこのファイルのみを編集する。
 
 ```text
-src/data.json
+src/data.json → lib/events.ts
  ├─ lib/getNextEvent.ts → lib/getHomeParams.ts → app/page.tsx
  └─ lib/getTopics.ts ──────────────────────────→ app/components/RecentTopics.tsx
 ```
 
-`getHomeParams` が `DataEvent` を表示用 `HomeParams` に変換する中核。
+`data.json` を読むのは `lib/events.ts` だけ。型注釈で受けているので、
+データの形が `DataEvents` と食い違えば `pnpm typecheck` で検出できる。
+`getHomeParams` が `DataEvent` を表示用 `HomeParams`（日付と参加費は整形済みの文字列）に変換する中核。
 `formatEventDate` / `formatPrice` は表示整形に使う。
+`getNextEvent` / `getTopics` は判定を
+`getNextEventFromEvents` / `getTopicsFromEvents` に分けてあり、
+テストはこちらにイベント一覧（と現在時刻）を渡して書く。
 
 ### Key Directories
 
@@ -60,13 +66,17 @@ src/data.json
 
 - ESLint + Prettier (セミコロンなし、シングルクォート)
 - `simple-import-sort` でimport自動ソート
+- ESLint の除外対象は `.gitignore` から読む（`includeIgnoreFile`）。
+  ビルド出力を lint から外すときは `.gitignore` に足す
 - 相対パス禁止 (`./`, `../`) - `@/` エイリアスを使用
 - `@typescript-eslint/consistent-type-imports` - 型importには `type` キーワード必須
 
 ## Gotchas
 
 - イベント更新は `src/data.json` のみ編集する（単一ソース）。
-- `getNextEvent` は `cancelled` でなく開始日時が未来のイベントのみ返す。該当なしの場合は `getHomeParams` が「未定」プレースホルダーを返す。
+- `getNextEvent` は `cancelled` でなく終了日時が未来のイベント（開催中を含む）のうち最も早いものを返す。
+  開催当日は終了するまでその回を表示する。該当なしの場合は `getHomeParams` が「未定」プレースホルダーを返し、
+  参加費は「未定」、申し込みリンクは出さない。
 - `getTopics` はお題一覧から `'募集中'` を除外し、重複も排除する。
 - `getTopics` の `shuffle` は `Math.random()` を使うため出力が非決定的。テストは順序に依存しない検証にする。
 - ビルドした Worker は `vinext start`（Node の本番サーバー）では動かない。vinext の Worker 出力が
