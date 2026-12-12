@@ -65,6 +65,17 @@ describe('getNextEventFromEvents', () => {
     expect(getNextEventFromEvents(events, now)).toBeUndefined()
   })
 
+  it('渡した配列の順序を変えない', () => {
+    const events = [
+      createEvent(3, '2024-04-13T05:00:00.000Z', '2024-04-13T08:00:00.000Z'),
+      createEvent(2, '2024-03-09T05:00:00.000Z', '2024-03-09T08:00:00.000Z'),
+    ]
+
+    getNextEventFromEvents(events, now)
+
+    expect(events.map((event) => event.vol)).toEqual([3, 2])
+  })
+
   it('イベントが無ければ undefined を返す', () => {
     expect(getNextEventFromEvents([], now)).toBeUndefined()
   })
