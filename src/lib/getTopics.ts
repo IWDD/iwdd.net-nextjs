@@ -24,6 +24,6 @@ export function getTopicsFromEvents(events: DataEvents['events']): string[] {
 }
 
 // トピックスを取得する関数
-export const getTopics = async (): Promise<string[]> => {
+export const getTopics = (): string[] => {
   return getTopicsFromEvents(allEvents)
 }

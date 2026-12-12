@@ -17,6 +17,6 @@ export const getNextEventFromEvents = (
   )
 }
 
-export const getNextEvent = async (): Promise<DataEvent | undefined> => {
+export const getNextEvent = (): DataEvent | undefined => {
   return getNextEventFromEvents(allEvents, new Date())
 }
