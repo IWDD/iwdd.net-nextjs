@@ -1,4 +1,4 @@
-import data from '@/data.json'
+import { events as allEvents } from '@/lib/events'
 import type { DataEvents } from '@/types/DataEvents'
 
 export function shuffle<T>(array: T[]): T[] {
@@ -25,6 +25,5 @@ export function getTopicsFromEvents(events: DataEvents['events']): string[] {
 
 // トピックスを取得する関数
 export const getTopics = async (): Promise<string[]> => {
-  const parsedData = data as DataEvents
-  return getTopicsFromEvents(parsedData.events)
+  return getTopicsFromEvents(allEvents)
 }

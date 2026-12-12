@@ -1,4 +1,4 @@
-import data from '@/data.json'
+import { events as allEvents } from '@/lib/events'
 import type { DataEvent, DataEvents } from '@/types/DataEvents'
 
 export const getNextEventFromEvents = (
@@ -18,6 +18,5 @@ export const getNextEventFromEvents = (
 }
 
 export const getNextEvent = async (): Promise<DataEvent | undefined> => {
-  const parsedData = data as DataEvents
-  return getNextEventFromEvents(parsedData.events, new Date())
+  return getNextEventFromEvents(allEvents, new Date())
 }
