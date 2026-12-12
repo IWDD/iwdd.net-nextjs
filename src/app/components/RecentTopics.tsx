@@ -1,5 +1,3 @@
-'use server'
-
 import { getTopics } from '@/lib/getTopics'
 
 export default async function RecentTopics() {
